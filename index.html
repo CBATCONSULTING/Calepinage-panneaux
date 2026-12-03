@@ -29,6 +29,12 @@
     details{border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fff}summary{cursor:pointer;padding:13px 15px;font-weight:850;color:#1e3a8a}.detail-body{padding:0 15px 15px}
     .finish-setup{display:grid;gap:14px;margin:14px 0;padding:16px;border:1px solid #bfdbfe;border-radius:14px;background:#eff6ff}.finish-choice{display:grid;gap:10px;padding:14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}.finish-choice .field{margin:0;min-width:0}.finish-choice select{width:100%}.grain-toggle,.second-finish-toggle{display:flex;gap:9px;align-items:flex-start;font-weight:800;cursor:pointer}.grain-toggle{padding:10px 12px;border-radius:10px;background:#f8fafc;color:#334155}.second-finish-toggle{padding:4px 2px;color:#172554}.grain-toggle input,.second-finish-toggle input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0}.finish-panel{margin-top:16px;padding:16px;border:2px solid #dbeafe;border-radius:16px}.finish-panel h3{margin:0 0 12px;color:#1e3a8a}.calc-table{display:grid;gap:9px}.calc-row{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fbfdff}.calc-label{font-weight:850;color:#1e3a8a}.format-options{display:flex;flex-wrap:wrap;gap:8px}.format-choice{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}.format-choice:has(input[type=checkbox]:checked){border-color:#60a5fa;background:#eff6ff}.format-choice input[type=checkbox]{width:18px;height:18px}.qty{width:58px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:8px;text-align:center}.developed{width:92px}.qty:disabled{opacity:.4}.length-fields{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:9px}.length-fields .field{margin:0}.calc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.result{margin-top:16px;padding:16px;border-radius:14px;background:#ecfdf5;border:1px solid #bbf7d0}.result h4{margin:12px 0 5px;color:#166534}.result ul{margin:5px 0;padding-left:22px}.result .total{font-size:22px;color:#166534;font-weight:900}.result-top{display:flex;align-items:center;justify-content:space-between;gap:14px}.copy-result{flex:0 0 auto;border:1px solid #86efac;border-radius:10px;padding:8px 13px;background:#fff;color:#166534;font-weight:850;cursor:pointer}.copy-result:hover{background:#dcfce7}.copy-result.copied{background:#166534;color:#fff;border-color:#166534}.finish-result{padding:12px 0;border-top:1px solid #bbf7d0}.finish-result:first-of-type{border-top:0}.small{font-size:12px;color:var(--muted)}
     #finishBInputs>h3{font-size:22px}
+    #calpinage .active-value{border-color:#60a5fa;background:#eff6ff}
+    .horizontal-segment{display:grid;gap:6px;margin:6px 0}
+    .horizontal-extra{padding:9px;border:1px solid var(--line);border-radius:9px}
+    .horizontal-buttons{display:flex;flex-wrap:wrap;gap:6px}
+    .horizontal-buttons button{padding:6px 9px;font-size:12px}
+    @media print{#calpinage .active-value{print-color-adjust:exact;-webkit-print-color-adjust:exact}.horizontal-buttons{display:none!important}}
     .custom-heights{margin:8px 0 0}
     .custom-heights-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;padding:10px;margin-bottom:8px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
     .custom-heights-row .field{margin:0;font-size:13px;font-weight:700}
@@ -75,7 +81,7 @@
   <div id="app" class="hidden">
     <header><div class="topbar">
       <div class="brand"><div class="brand-mark"><img class="brand-logo" src="data:image/png;base64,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" alt="Logo Challenge Bat"></div><div><div class="brand-title">Calepinage des panneaux</div><div class="brand-sub">Challenge Bat</div></div></div>
-      <div class="header-actions"><span class="version">V1.0.37</span><span id="userEmail" class="user-pill"></span><button id="logoutBtn" class="logout">Déconnexion</button></div>
+      <div class="header-actions"><span class="version">V1.0.38</span><span id="userEmail" class="user-pill"></span><button id="logoutBtn" class="logout">Déconnexion</button></div>
     </div></header>
 
     <div class="layout">
@@ -196,7 +202,7 @@
         </section>
         <div id="noResults" class="no-results hidden">Aucune rubrique ne correspond à cette recherche.</div>
       </main>
-    </div><div class="footer">Outil de calepinage Challenge Bat · Version 1.0.37 · Catalogue IKEA Cuisine 2026 · Trait de scie 4 mm</div>
+    </div><div class="footer">Outil de calepinage Challenge Bat · Version 1.0.38 · Catalogue IKEA Cuisine 2026 · Trait de scie 4 mm</div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -357,6 +363,42 @@
         else anchor.closest('.format-options').parentElement.append(panel);
       }
     }
+    const horizontalKeys=['under39','over39','under60','over60','lighting221'];
+    function horizontalRuns(id){
+      const input=$(id);
+      if(!input)return [];
+      const host=input.closest?.('[data-horizontal-runs]');
+      const rows=host?[...host.querySelectorAll('.horizontal-segment')]:[];
+      if(!rows.length)return Number(input.value)>0?[{length:Number(input.value),left:false,right:false,index:1}]:[];
+      return rows.map((row,i)=>({
+        index:i+1,length:Number(row.querySelector('input[type=number]').value),
+        left:row.querySelector('[data-run-left]').checked,right:row.querySelector('[data-run-right]').checked
+      })).filter(run=>run.length>0);
+    }
+    for(const suffix of ['', 'B'])for(const key of horizontalKeys){
+      const input=$(key+suffix),host=document.createElement('div'),label=input.previousElementSibling;
+      host.dataset.horizontalRuns='';
+      label.textContent=label.textContent.replace('longueur totale','longueur du tronçon 1');
+      input.before(host);
+      function makeRow(numberInput,extra){
+        const row=document.createElement('div');row.className='horizontal-segment'+(extra?' horizontal-extra':'');
+        row.append(numberInput);
+        row.insertAdjacentHTML('beforeend','<div class="island-edges"><label><input type="checkbox" data-run-left> Chant gauche visible</label><label><input type="checkbox" data-run-right> Chant droit visible</label></div>');
+        if(extra){
+          const label=document.createElement('label');label.textContent='Longueur du tronçon suivant (cm)';numberInput.before(label);label.append(numberInput);
+          const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Retirer ce tronçon';
+          remove.onclick=()=>{row.remove();input.dispatchEvent(new Event('input',{bubbles:true}));};
+          const actions=document.createElement('div');actions.className='horizontal-buttons';actions.append(remove);row.append(actions);
+        }
+        host.insertBefore(row,host.querySelector(':scope > .horizontal-buttons'));
+      }
+      makeRow(input,false);
+      const actions=document.createElement('div');actions.className='horizontal-buttons';
+      const add=document.createElement('button');add.type='button';add.className='secondary';add.textContent='Ajouter un tronçon';
+      add.onclick=()=>{const length=document.createElement('input');length.type='number';length.min='0';length.step='0.1';makeRow(length,true);length.focus();};
+      actions.append(add);host.append(actions);
+      host.addEventListener('input',event=>{if(key==='lighting221'&&event.target!==input)input.dispatchEvent(new Event('input'));});
+    }
     for(const suffix of ['', 'B']){
       const length=$('lighting221'+suffix),finish=$('finish'+(suffix||'A'));
       const field=document.createElement('div');field.className='field hidden';
@@ -365,8 +407,9 @@
       const choice=$('lightingChoice'+suffix);
       function sync(clear=false){
         const selected=ikeaCatalog.find(x=>x.id===finish.value),key=selected&&`${selected.name}|${selected.finish}`;
-        field.classList.toggle('hidden',!key||!(Number(length.value)>0)||!!lightingPanelRefs[key]);
-        if(clear||!key||!(Number(length.value)>0)||lightingPanelRefs[key])choice.value='';
+        const hasLength=horizontalRuns(length.id).length>0;
+        field.classList.toggle('hidden',!key||!hasLength||!!lightingPanelRefs[key]);
+        if(clear||!key||!hasLength||lightingPanelRefs[key])choice.value='';
         if(!key)return;
         const previous=choice.value;
         const options=Object.entries(lightingPanelRefs).sort(([a],[b])=>Number(b.startsWith(selected.name+'|'))-Number(a.startsWith(selected.name+'|')));
@@ -378,7 +421,53 @@
       choice.addEventListener('change',()=>$('calcResult').classList.add('hidden'));
       sync();
     }
+    function highlightActiveValues(){
+      const on=id=>Number($(id)?.value)>0;
+      const active=el=>{
+        if(el.disabled||el.closest('.hidden'))return false;
+        const id=el.id,suffix=id.endsWith('B')?'B':'',key=suffix?id.slice(0,-1):id;
+        if(el.closest('.custom-heights-row')&&el.hasAttribute('data-quantity')&&!Number(el.closest('.custom-heights-row').querySelector('[data-height]').value))return false;
+        if(el.hasAttribute('data-depth')&&!Number(el.closest('.custom-heights-row')?.querySelector('[data-height]')?.value))return false;
+        if(/^highBox(?:FacesCount|ReturnsCount|Face\d+|Return\d+)$/.test(key)&&!on('highBoxHeight'+suffix))return false;
+        if(/^islandRear(?:Mode|Height)$/.test(key)&&!on('islandRear'+suffix))return false;
+        if(/^island(?:Left|Right)(?:Mode|Height)$/.test(key)&&!on(key.replace(/Mode|Height/,'')+suffix))return false;
+        if(el.type==='number')return Number(el.value)>0;
+        return !!el.value&&el.value!=='0';
+      };
+      document.querySelectorAll('#calpinage input[type=number], #calpinage select').forEach(el=>el.classList.toggle('active-value',active(el)));
+      document.querySelectorAll('#calpinage .horizontal-segment .island-edges label, #calpinage .island-edges label').forEach(label=>{
+        const checkbox=label.querySelector('input');
+        const length=label.closest('.horizontal-segment')?.querySelector('input[type=number]')||label.closest('.field')?.querySelector('input[type=number]');
+        const id=checkbox?.id||'';
+        const rear=id.startsWith('islandRear')?$('islandRear'+(id.endsWith('B')?'B':'')):null;
+        label.classList.toggle('active-value',!label.closest('.hidden')&&!!checkbox?.checked&&Number((length||rear)?.value)>0);
+      });
+    }
+    $('calpinage').addEventListener('input',highlightActiveValues);
+    $('calpinage').addEventListener('change',highlightActiveValues);
+    $('calpinage').addEventListener('click',()=>queueMicrotask(highlightActiveValues));
+    highlightActiveValues();
     const KERF=0.4;
+    function horizontalPieces(runs,label,width,formats,warnings){
+      const lengths=formats.filter(p=>p.w>=width).map(p=>Math.floor(p.l*10+1e-8));
+      const max=Math.max(0,...lengths),cuts=[];
+      for(const run of runs){
+        const length=Math.ceil(run.length*10-1e-8),name=`${label} — tronçon ${run.index}`;
+        if(!max){warnings.push(`${name} : aucun panneau assez profond ; tronçon non compris dans la commande.`);continue}
+        let limit=max;
+        if(run.left&&run.right&&length<=max)limit=lengths.includes(length)?length:Math.ceil(length/2);
+        const parts=Math.ceil(length/limit);
+        if(parts>1)warnings.push(`${name} : jonction à prévoir à l’intérieur de ce tronçon.`);
+        for(let i=0,remaining=length;remaining>0;i++){
+          const cut=Math.min(limit,remaining);remaining-=cut;
+          const left=i===0&&run.left,right=remaining===0&&run.right,endEdge=Number(left)+Number(right);
+          const edge=left&&right?' — chants d’origine aux deux bouts':left?' — chant d’origine à gauche':right?' — chant d’origine à droite':'';
+          const suffix=parts>1?` — partie ${i+1}/${parts}`:'';
+          cuts.push({...piece(name+suffix+edge,width,cut/10,width<=39?39:62,endEdge?-0.25:0),endEdge,displaySize:`${width} × ${cut/10} cm`});
+        }
+      }
+      return cuts;
+    }
     const n=id=>Math.max(0,Number($(id)?.value)||0);
     const q=id=>{const input=$(id);const cb=document.querySelector(`[data-toggle="${id}"]`);return cb?.checked?Math.floor(Math.max(0,Number(input.value)||0)):0};
     const piece=(label,w,l,preferredWidth=62,priority=1,preferredLength=0,angle=false)=>({label,w,l,preferredWidth,priority,preferredLength,angle});
@@ -506,7 +595,10 @@
         if(!panel){warnings.push(`Aucun panneau de largeur ${width} cm et de longueur suffisante n’est disponible pour : ${label}.`);return}
         forcedBins.push({...panel,free:[],cuts:[piece(label,panel.w,panel.l,width,0,panel.l)],hasAngle:false});
       };
-      const lightingLength=n('lighting221'+suffix);
+      const lightingRuns=horizontalRuns('lighting221'+suffix);
+      const lightingLength=lightingRuns.reduce((sum,run)=>sum+run.length,0);
+      const lightingFormat={w:39,l:221};
+      const lightingCuts=horizontalPieces(lightingRuns,'Éclairage',39,[lightingFormat],[]);
       if(lightingLength>0){
         forcedRequests++;
         const finishKey=`${selected.name}|${selected.finish}`;
@@ -517,11 +609,11 @@
         if(!ref&&choice!=='standard'){
           const recommendation=/^blanc(?: mat)?$/i.test(selected.finish)?'FÖRBÄTTRA|blanc mat':'';
           const recommendedRef=lightingPanelRefs[recommendation];
-          const units=Math.ceil(lightingLength/221);
+          const units=pack([...lightingCuts],[lightingFormat]).bins.length;
           const standardAvailable=selected.formats.some(p=>p.w>=39);
           lightingPrompt=`<div class="callout warning"><strong>Éclairage — choix à confirmer</strong>
             <p>Aucun panneau pour éclairage assorti à ${selected.name} — ${selected.finish} n’est référencé dans l’outil. Le résultat ci-dessous n’inclut pas encore l’éclairage.</p>
-            <p>${recommendedRef?`Pour ${lightingLength.toLocaleString('fr-FR')} cm : <b>FÖRBÄTTRA — blanc mat conseillé, ${units} ensemble${units>1?'s':''} de 221 cm</b> (réf. ${recommendedRef})${units>1?', avec jonction à prévoir':''}.`:'Aucune finition proche n’est recommandée. Tu peux examiner les autres finitions dans le menu sous la longueur d’éclairage.'}</p>
+            <p>${recommendedRef?`Pour ${lightingLength.toLocaleString('fr-FR')} cm : <b>FÖRBÄTTRA — blanc mat conseillé, ${units} ensemble${units>1?'s':''} de 221 cm</b> (réf. ${recommendedRef})${lightingCuts.length>lightingRuns.length?', avec jonction à prévoir dans un tronçon':''}.`:'Aucune finition proche n’est recommandée. Tu peux examiner les autres finitions dans le menu sous la longueur d’éclairage.'}</p>
             <div class="calc-actions">
               ${recommendedRef?`<button type="button" class="primary" data-lighting-choice="alternate:${recommendation}" data-finish-suffix="${suffix}">Utiliser le blanc mat</button>`:''}
               ${standardAvailable?`<button type="button" class="secondary" data-lighting-choice="standard" data-finish-suffix="${suffix}">Garder un panneau standard ${selected.finish}</button>`:''}
@@ -533,25 +625,15 @@
           const maxCut=Math.floor(Math.max(0,...selected.formats.filter(panel=>panel.w>=39).map(panel=>panel.l))*10);
           if(!maxCut)warnings.push(`${message} : aucun panneau standard adapté n’est disponible dans cette finition.`);
           else{
-            let remaining=Math.ceil(lightingLength*10);
-            const parts=Math.ceil(remaining/maxCut);
-            for(let part=1;remaining>0;part++){
-              const cut=Math.min(remaining,maxCut);
-              pieces.push(piece(`Remplacement panneau pour éclairage${parts>1?` — partie ${part}/${parts}`:''}`,39,cut/10,39,0));
-              remaining-=cut;
-            }
+            pieces.push(...horizontalPieces(lightingRuns,'Remplacement panneau pour éclairage',39,selected.formats,warnings));
             info=`${message} : panneau standard choisi. Prévoir l’adaptation du montage pour intégrer les luminaires.`;
-            if(parts>1)warnings.push('Remplacement du panneau pour éclairage en plusieurs parties : vérifier les jonctions.');
           }
         }
         else{
-          const quantity=Math.ceil(lightingLength/221),lighting=dedicatedKey.replace('|',' — ');
+          const lighting=dedicatedKey.replace('|',' — ');
           if(dedicatedKey!==finishKey)info=`Éclairage uniquement : panneau dédié ${lighting}, réf. ${ref}, choisi à la place de ${selected.name} — ${selected.finish}.`;
-          if(quantity>1)warnings.push('Panneaux pour éclairage en plusieurs longueurs : prévoir la jonction.');
-          for(let i=0;i<quantity;i++){
-            const used=Math.round(Math.min(221,Math.max(0,lightingLength-i*221))*10)/10;
-            forcedBins.push({w:39,l:221,ref,lighting,free:[],cuts:[piece(`Panneau de finition pour éclairage — ${lighting}, longueur utilisée ${used} cm`,39,used,39,0,221)],hasAngle:false});
-          }
+          const dedicated=horizontalPieces(lightingRuns,`Panneau de finition pour éclairage — ${lighting}`,39,[lightingFormat],warnings);
+          forcedBins.push(...pack(dedicated,[{...lightingFormat,ref,lighting}]).bins);
         }
       }
       const highBoxHeight=n('highBoxHeight'+suffix);
@@ -671,7 +753,11 @@
       repeat(pieces,q('j248'+suffix),i=>piece(`Jambage 248 n°${i+1} — base`,62,220,62,0));
       repeat(pieces,q('fc248'+suffix),i=>piece(`Fileur colonne 248 n°${i+1} — base`,18,220,39,0));
       repeat(pieces,q('fac248'+suffix),i=>piece(`Fileur d’angle colonne 248 n°${i+1} — 2 bases`,36,220,39,0,0,true));
-      addLength(pieces,'under39'+suffix,'Sous meubles hauts, profondeur 39',39);addLength(pieces,'over39'+suffix,'Dessus meubles hauts, profondeur 39',39);addLength(pieces,'under60'+suffix,'Sous meubles, profondeur 60',60);addLength(pieces,'over60'+suffix,'Dessus meubles, profondeur 60',60);
+      for(const [key,label,width] of [['under39','Sous meubles hauts, profondeur 39',39],['over39','Dessus meubles hauts, profondeur 39',39],['under60','Sous meubles, profondeur 60',60],['over60','Dessus meubles, profondeur 60',60]]){
+        const runs=horizontalRuns(key+suffix);
+        if(runs.length)forcedRequests++;
+        pieces.push(...horizontalPieces(runs,label,width,selected.formats,warnings));
+      }
       addDeveloped(pieces,'rearBase80'+suffix,'Habillage arrière meubles bas, hauteur 80',80);addDeveloped(pieces,'rearBase88'+suffix,'Habillage arrière meubles bas, hauteur 88',88);
       addDeveloped(pieces,'frontBase80'+suffix,'Habillage avant meubles bas, hauteur 80',80);addDeveloped(pieces,'frontBase88'+suffix,'Habillage avant meubles bas, hauteur 88',88);
       addDeveloped(pieces,'rearCol200'+suffix,'Habillage arrière colonnes, hauteur 200',200);addDeveloped(pieces,'rearCol220'+suffix,'Habillage arrière colonnes, hauteur 220',220);addDeveloped(pieces,'rearCol228'+suffix,'Habillage arrière colonnes, hauteur 228',228);addDeveloped(pieces,'rearCol240'+suffix,'Habillage arrière colonnes, hauteur 240',240);addDeveloped(pieces,'rearCol248'+suffix,'Habillage arrière colonnes, hauteur 248',248);
@@ -685,7 +771,7 @@
       const packed=islandPlan||pack(pieces,selected.formats),bins=[...forcedBins,...packed.bins],unplaced=packed.unplaced,panels={};bins.forEach(b=>{const key=`${b.w} × ${b.l}|${b.ref}`;panels[key]=(panels[key]||0)+1});
       const entries=Object.entries(panels);
       const formatTenth=value=>Number(value).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
-      const scraps=bins.flatMap((b,i)=>b.free.filter(r=>r.w>=18&&r.l>=20).map(r=>`Panneau ${i+1} (${b.w} × ${b.l}) : chute ${formatTenth(r.w)} × ${formatTenth(r.l)} cm`));
+      const scraps=bins.flatMap((b,i)=>(b.lighting?[]:b.free).filter(r=>r.w>=18&&r.l>=20).map(r=>`Panneau ${i+1} (${b.w} × ${b.l}) : chute ${formatTenth(r.w)} × ${formatTenth(r.l)} cm`));
       const describeCut=c=>{
         const dimensions=c.displaySize?` (${c.displaySize})`:c.label.startsWith('Fileur')?'':` (${c.w} × ${c.l})`;
         const edge=c.displaySize?'':c.endEdge?' — conserver les chants d’origine avant et dessous':c.edges===1&&c.customFiller?' — conserver un chant vertical d’origine':'';
@@ -732,7 +818,7 @@
         button.textContent="Copié !";button.classList.add("copied");setTimeout(()=>{button.textContent="Copier";button.classList.remove("copied")},1800);
       }catch(err){button.textContent="Échec";setTimeout(()=>button.textContent="Copier",1800)}
     }
-    $("resetCalc").onclick=()=>{document.querySelectorAll('[data-box-shape]').forEach(x=>{x.value='';x.dispatchEvent(new Event('change'));const fields=x.closest('.calc-row');fields.querySelector('[data-box-direction]').value='vertical';fields.querySelectorAll('[data-box-edge]').forEach(el=>el.value='');});document.querySelectorAll('[data-custom-kind]').forEach(x=>{x.open=false;x.querySelector('[data-custom-rows]').replaceChildren();});document.querySelectorAll('#calpinage .calc-table input[type=checkbox]').forEach(x=>x.checked=false);$('verticalGrainA').checked=false;$('verticalGrainB').checked=false;document.querySelectorAll('#calpinage input[type=number]').forEach(x=>{x.value=0;if(x.classList.contains('qty'))x.disabled=true});['','B'].forEach(suffix=>{$('lighting221'+suffix).dispatchEvent(new Event('input'));if($('highBoxFacesCount'+suffix))$('highBoxFacesCount'+suffix).value=1;for(const key of ['Rear','Left','Right']){const id='island'+key;$(id+'Mode'+suffix).value='box';$(id+'Height'+suffix).value=88;$(id+'Mode'+suffix).dispatchEvent(new Event('change'));}for(const key of ['Left','Right']){$('island'+key+suffix).value='';$('islandRear'+key+suffix).checked=true;}buildHighBoxFields(suffix,'face');buildHighBoxFields(suffix,'return')});$("calcResult").classList.add('hidden')};
+    $("resetCalc").onclick=()=>{document.querySelectorAll('.horizontal-extra').forEach(row=>row.remove());document.querySelectorAll('[data-box-shape]').forEach(x=>{x.value='';x.dispatchEvent(new Event('change'));const fields=x.closest('.calc-row');fields.querySelector('[data-box-direction]').value='vertical';fields.querySelectorAll('[data-box-edge]').forEach(el=>el.value='');});document.querySelectorAll('[data-custom-kind]').forEach(x=>{x.open=false;x.querySelector('[data-custom-rows]').replaceChildren();});document.querySelectorAll('#calpinage .calc-table input[type=checkbox]').forEach(x=>x.checked=false);$('verticalGrainA').checked=false;$('verticalGrainB').checked=false;document.querySelectorAll('#calpinage input[type=number]').forEach(x=>{x.value=0;if(x.classList.contains('qty'))x.disabled=true});['','B'].forEach(suffix=>{$('lighting221'+suffix).dispatchEvent(new Event('input'));if($('highBoxFacesCount'+suffix))$('highBoxFacesCount'+suffix).value=1;for(const key of ['Rear','Left','Right']){const id='island'+key;$(id+'Mode'+suffix).value='box';$(id+'Height'+suffix).value=88;$(id+'Mode'+suffix).dispatchEvent(new Event('change'));}for(const key of ['Left','Right']){$('island'+key+suffix).value='';$('islandRear'+key+suffix).checked=true;}buildHighBoxFields(suffix,'face');buildHighBoxFields(suffix,'return')});$("calcResult").classList.add('hidden')};
     $("printCalc").onclick=()=>window.print();
   </script>
 </body>
